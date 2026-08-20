@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltra — Elektricien voor Woningen | Haaltert &amp; omstreken</title>
+<meta name="description" content="Voltra: elektricien voor nieuwbouw en verbouwing in Haaltert en 50km omstreken. Elektriciteit, domotica, camerabewaking en bedrade/wifi netwerken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0E2A47;
+    --navy-2: #123456;
+    --navy-soft: #EAF0F6;
+    --amber: #E8962B;
+    --amber-dark: #C97C1B;
+    --teal: #1B8A83;
+    --bg: #FFFFFF;
+    --bg-soft: #F6F8FA;
+    --text: #17232E;
+    --text-muted: #55697A;
+    --text-dim: #8A9AA8;
+    --border: #E3E9EF;
+    --radius: 12px;
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family: var(--font-body); color: var(--text); background: var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; } }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  :focus-visible{ outline:2px solid var(--amber-dark); outline-offset:3px; }
+  ::selection{ background: var(--amber); color:#fff; }
+
+  h1,h2,h3{ font-family: var(--font-display); color: var(--navy); letter-spacing:-0.01em; }
+  h2{ font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight:800; }
+  h3{ font-weight:700; }
+
+  .btn{ display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-weight:700; font-size:0.95rem;
+    padding:14px 26px; border-radius:8px; border:1px solid transparent; cursor:pointer; transition:all .2s; }
+  .btn-amber{ background: var(--amber); color:#fff; }
+  .btn-amber:hover{ background: var(--amber-dark); transform: translateY(-1px); }
+  .btn-navy{ background: var(--navy); color:#fff; }
+  .btn-navy:hover{ background: var(--navy-2); }
+  .btn-outline{ border-color: var(--border); color: var(--navy); background:#fff; }
+  .btn-outline:hover{ border-color: var(--amber); color: var(--amber-dark); }
+  .btn svg{ width:17px; height:17px; }
+
+  /* top bar */
+  .topbar{ background: var(--navy); color:#CBD8E4; font-size:0.82rem; padding:8px 0; }
+  .topbar .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .topbar a{ color:#fff; font-weight:600; }
+  .topbar-left{ display:flex; align-items:center; gap:8px; }
+  .topbar-left .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); }
+
+  /* header */
+  header{ position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--border); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto; }
+  .logo{ display:flex; align-items:center; gap:9px; }
+  .logo-img{ height:30px; width:auto; }
+  .nav-links{ display:flex; gap:30px; }
+  .nav-links a{ font-size:0.93rem; font-weight:600; color:var(--text-muted); transition:color .2s; }
+  .nav-links a:hover{ color:var(--navy); }
+  .nav-cta{ display:flex; align-items:center; gap:12px; }
+  .nav-only-desktop{ display:flex; align-items:center; gap:12px; }
+  .phone-cta{ display:flex; align-items:center; gap:8px; font-weight:700; color:var(--navy); font-size:0.95rem; }
+  .phone-cta svg{ width:18px; height:18px; }
+  .phone-cta path{ stroke: var(--amber-dark); }
+
+  .hamburger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px; z-index:200; }
+  .hamburger span{ width:22px; height:2px; background:var(--navy); transition:all .25s; }
+  .hamburger.active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2){ opacity:0; }
+  .hamburger.active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .mobile-menu{ display:none; position:fixed; inset:0; z-index:150; background:#fff; flex-direction:column; padding:100px 32px 40px; gap:26px; transform:translateX(100%); transition:transform .3s ease; }
+  .mobile-menu.open{ display:flex; transform:translateX(0); }
+  .mobile-menu a{ font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--navy); }
+  .mobile-menu .btn{ margin-top:10px; width:fit-content; }
+
+  /* hero */
+  .hero{ background: linear-gradient(180deg, var(--navy-soft) 0%, #fff 100%); padding:64px 0 0; overflow:hidden; }
+  .hero-inner{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; padding-bottom:56px; }
+  .badge-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .badge{ display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border);
+    border-radius:999px; padding:6px 14px; font-size:0.8rem; font-weight:600; color:var(--navy); }
+  .badge svg{ width:14px; height:14px; }
+  .badge path{ stroke: var(--amber-dark); }
+
+  h1{ font-family:var(--font-display); font-weight:800; font-size:clamp(2.1rem,4.2vw,3rem); line-height:1.12; color:var(--navy); margin-bottom:18px; }
+  h1 em{ font-style:normal; color: var(--amber-dark); }
+  .hero-sub{ font-size:1.06rem; color:var(--text-muted); max-width:480px; margin-bottom:30px; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:26px; }
+  .hero-trust{ display:flex; align-items:center; gap:10px; font-size:0.88rem; color:var(--text-muted); }
+  .hero-trust svg{ width:16px; height:16px; }
+  .hero-trust path{ fill:var(--amber); }
+
+  .hero-art{ position:relative; }
+  .hero-art-card{ background:#fff; border:1px solid var(--border); border-radius:20px; padding:26px; box-shadow:0 20px 50px -20px rgba(14,42,71,0.25); }
+  .hero-art svg{ width:100%; height:auto; }
+
+  /* stats bar */
+  .stats-bar{ background: var(--navy); }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat-item{ padding:26px 20px; text-align:center; border-right:1px solid rgba(255,255,255,0.12); }
+  .stat-item:last-child{ border-right:none; }
+  .stat-item b{ display:block; font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:#fff; margin-bottom:4px; }
+  .stat-item span{ font-size:0.8rem; color:#AEC0D2; }
+
+  section.pad{ padding:80px 0; }
+  .section-head{ max-width:640px; margin:0 auto 52px; text-align:center; }
+  .section-tag{ display:inline-block; font-size:0.8rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--amber-dark); background: #FDF1E0; padding:5px 14px; border-radius:999px; margin-bottom:16px; }
+  .section-desc{ color: var(--text-muted); font-size:1.02rem; }
+
+  /* services alternating rows */
+  .service-row{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding:48px 0; border-bottom:1px solid var(--border); }
+  .service-row:last-child{ border-bottom:none; }
+  .service-row.rev .service-media{ order:2; }
+  .service-media{ background: var(--bg-soft); border:1px solid var(--border); border-radius:16px; padding:0; overflow:hidden; aspect-ratio:4/3; }
+  .service-media svg{ width:100%; height:auto; }
+  .service-photo{ width:100%; height:100%; object-fit:cover; display:block; }
+  .service-num{ font-family:var(--font-display); font-weight:800; color:var(--amber-dark); font-size:0.85rem; letter-spacing:0.05em; margin-bottom:10px; display:block; }
+  .service-content h3{ font-size:1.5rem; margin-bottom:14px; }
+  .service-content > p{ color: var(--text-muted); margin-bottom:18px; }
+  .service-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+  .service-list li{ display:flex; align-items:flex-start; gap:10px; font-size:0.95rem; color:var(--text); }
+  .service-list li svg{ width:18px; height:18px; flex-shrink:0; margin-top:2px; }
+  .service-list li path{ stroke: var(--teal); }
+
+  /* projects */
+  .projects-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .project-card{ border:1px solid var(--border); border-radius:16px; overflow:hidden; background:#fff; transition: box-shadow .25s, transform .25s; }
+  .project-card:hover{ box-shadow:0 16px 40px -20px rgba(14,42,71,0.3); transform:translateY(-3px); }
+  .project-art{ aspect-ratio:16/10; background: var(--bg-soft); display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
+  .project-art svg{ width:68%; height:68%; }
+  .project-body{ padding:22px 24px; }
+  .project-kind{ display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--teal); background:#E9F6F4; padding:4px 10px; border-radius:6px; margin-bottom:10px; }
+  .project-body h3{ font-size:1.08rem; margin-bottom:8px; }
+  .project-body p{ color: var(--text-muted); font-size:0.92rem; }
+  .projects-note{ margin-top:26px; font-size:0.88rem; color:var(--text-dim); text-align:center; }
+
+  /* cta banner */
+  .cta-banner{ background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); border-radius:20px; padding:52px 48px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  .cta-banner h2{ color:#fff; margin-bottom:8px; font-size:1.6rem; }
+  .cta-banner p{ color:#AEC0D2; }
+  .cta-banner-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* faq */
+  .faq-list{ max-width:760px; margin:0 auto; }
+  .faq-item{ border-bottom:1px solid var(--border); }
+  .faq-item summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+    padding:22px 4px; font-family:var(--font-display); font-weight:700; font-size:1.02rem; color:var(--navy); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item .plus{ width:22px; height:22px; flex-shrink:0; position:relative; }
+  .faq-item .plus::before, .faq-item .plus::after{ content:''; position:absolute; background:var(--amber-dark); border-radius:2px; }
+  .faq-item .plus::before{ width:14px; height:2px; top:10px; left:4px; }
+  .faq-item .plus::after{ width:2px; height:14px; left:10px; top:4px; transition: transform .2s; }
+  .faq-item[open] .plus::after{ transform: rotate(90deg); opacity:0; }
+  .faq-item p{ color:var(--text-muted); padding:0 4px 22px; font-size:0.95rem; max-width:640px; }
+
+  /* contact */
+  .contact-section{ background: var(--bg-soft); }
+  .contact-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:50px; }
+  .contact-card{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:30px; margin-bottom:18px; }
+  .contact-card h4{ font-size:1rem; margin-bottom:6px; }
+  .contact-card p{ color:var(--text-muted); font-size:0.92rem; margin-bottom:14px; }
+  .contact-card .btn{ width:100%; justify-content:center; }
+
+  form{ background:#fff; border:1px solid var(--border); border-radius:16px; padding:34px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .field{ margin-bottom:18px; }
+  .field label{ display:block; font-size:0.82rem; font-weight:600; color: var(--navy); margin-bottom:8px; }
+  .field input, .field select, .field textarea{ width:100%; background:#fff; border:1px solid var(--border); color:var(--text);
+    padding:12px 14px; border-radius:8px; font-family:var(--font-body); font-size:0.95rem; transition:border-color .2s; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color: var(--amber); }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .form-foot{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:6px; flex-wrap:wrap; }
+  .form-note{ font-size:0.8rem; color:var(--text-dim); }
+  .form-status{ font-size:0.85rem; margin-top:14px; display:none; color: var(--teal); }
+  .form-status.show{ display:block; }
+
+  /* footer */
+  footer{ background: var(--navy); color:#AEC0D2; padding:56px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:36px; }
+  .footer-logo{ display:inline-flex; align-items:center; background:#fff; border-radius:8px; padding:8px 16px; margin-bottom:16px; }
+  .footer-logo-img{ height:24px; width:auto; display:block; }
+  .footer-col h5{ color:#fff; font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:16px; }
+  .footer-col a, .footer-col li{ display:block; font-size:0.9rem; margin-bottom:10px; color:#AEC0D2; }
+  .footer-col a:hover{ color:#fff; }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,0.12); padding-top:22px; font-size:0.8rem; color:#7E93A6; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  /* reveal */
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; max-width:380px; margin:0 auto; }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .stat-item:nth-child(2){ border-right:none; }
+    .service-row{ grid-template-columns:1fr; gap:26px; }
+    .service-row.rev .service-media{ order:0; }
+    .projects-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; gap:28px; }
+    .nav-links, .nav-only-desktop{ display:none; }
+    .hamburger{ display:flex; }
+    .form-row{ grid-template-columns:1fr; }
+    .cta-banner{ flex-direction:column; text-align:center; padding:40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left"><span class="dot"></span> Actief in Haaltert &amp; 50km omstreken · Nieuwbouw &amp; verbouwing</div>
+    <div><a href="https://wa.me/32473755183" target="_blank" rel="noopener">WhatsApp ons</a></div>
+  </div>
+</div>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <img src="logo.png" alt="Voltra" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta nav-only-desktop">
+      <a href="tel:+32473755183" class="phone-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0473 75 51 83
+      </a>
+      <a href="#contact" class="btn btn-amber">Offerte aanvragen</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu openen" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#diensten">Diensten</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <a href="https://wa.me/32473755183" class="btn btn-navy" target="_blank" rel="noopener">WhatsApp ons</a>
+  <a href="#contact" class="btn btn-amber">Offerte aanvragen</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Nieuwbouw &amp; verbouwing</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Elektriciteit, domotica, camera's, netwerk &amp; laadpaal</span>
+        </div>
+        <h1>Uw elektricien voor <em>nieuwbouw en verbouwing</em> in Haaltert en omstreken.</h1>
+        <p class="hero-sub">Van de volledige elektrische installatie tot domotica, camerabewaking, netwerk en laadpaal — Voltra regelt het geheel, van ontwerp tot oplevering.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-amber">Offerte aanvragen</a>
+          <a href="https://wa.me/32473755183" class="btn btn-outline" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.92C21.96 6.45 17.5 2 12.04 2zm5.8 14.11c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.7-4.1-4.85-4.29-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.56-.35.75-.35h.54c.17 0 .4-.02.63.48.24.5.8 1.9.87 2.03.07.14.12.3.02.49-.1.19-.15.3-.29.46-.15.16-.31.36-.44.48-.15.14-.3.29-.13.58.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.29.14.46.12.63-.07.17-.19.72-.85.92-1.14.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+            Contacteer via WhatsApp
+          </a>
+        </div>
+        <div class="hero-trust">
+          <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Verschillende woningen succesvol verbouwd in Haaltert en omgeving
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-art-card">
+          <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="130" width="340" height="210" rx="6" fill="#F6F8FA" stroke="#E3E9EF"/>
+            <path d="M40 130 210 30 380 130" fill="none" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="180" y="240" width="60" height="100" fill="#fff" stroke="#E3E9EF" stroke-width="2"/>
+            <rect x="70" y="170" width="55" height="55" rx="3" fill="#fff" stroke="#E3E9EF" stroke-width="2"/>
+            <rect x="295" y="170" width="55" height="55" rx="3" fill="#fff" stroke="#E3E9EF" stroke-width="2"/>
+            <circle cx="97" cy="197" r="14" fill="#FDF1E0" stroke="#E8962B" stroke-width="2"/>
+            <path d="M100 190 92 199h6l-2 8 10-11h-7l1-6z" fill="#E8962B"/>
+            <circle cx="322" cy="197" r="14" fill="#E9F6F4" stroke="#1B8A83" stroke-width="2"/>
+            <path d="M315 197h14M322 190v14" stroke="#1B8A83" stroke-width="2"/>
+            <rect x="150" y="175" width="120" height="34" rx="17" fill="#0E2A47"/>
+            <circle cx="168" cy="192" r="6" fill="#E8962B"/>
+            <rect x="184" y="188" width="70" height="3" rx="1.5" fill="#AEC0D2"/>
+            <rect x="184" y="196" width="46" height="3" rx="1.5" fill="#5B7690"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat-item"><b>50km</b><span>Werkgebied rond Haaltert</span></div>
+        <div class="stat-item"><b>5-in-1</b><span>Elektriciteit t/m laadpaal</span></div>
+        <div class="stat-item"><b>2</b><span>Type projecten: nieuwbouw &amp; verbouwing</span></div>
+        <div class="stat-item"><b>WhatsApp</b><span>Snel &amp; rechtstreeks contact</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIENSTEN ============ -->
+  <section class="pad" id="diensten">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">Onze diensten</span>
+        <h2>Alles opgelost door één vakman in uw regio</h2>
+        <p class="section-desc">Van de eerste bekabeling tot de laadpaal — Voltra dekt elk onderdeel van de elektrische installatie van uw woning.</p>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-media">
+          <img src="electriciteit.avif" alt="Elektriciteit installatie" class="service-photo">
+        </div>
+        <div class="service-content">
+          <span class="service-num">01 — Elektriciteit</span>
+          <h3>Volledige elektrische installatie, nieuwbouw of renovatie</h3>
+          <p>Van het schakelbord tot het laatste stopcontact: een installatie die vandaag klopt en morgen nog uitbreidbaar is.</p>
+          <ul class="service-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Bekabeling en schakelborden</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Verlichtingsplannen op maat</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Renovatie van verouderde installaties</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Voorbereiding op de elektrische keuring</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Vraag advies aan</a>
+        </div>
+      </div>
+
+      <div class="service-row rev reveal">
+        <div class="service-media">
+          <img src="Domotica.png" alt="Domotica installatie" class="service-photo">
+        </div>
+        <div class="service-content">
+          <span class="service-num">02 — Domotica</span>
+          <h3>Slim wonen met domotica</h3>
+          <p>Licht, verwarming en zonwering centraal bedienen — via wandpaneel of app, ook bij een bestaande woning.</p>
+          <ul class="service-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Installatie & configuratie van domoticasystemen</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Slimme schakelaars en sturingen</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Integratie met verlichting en verwarming</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Uitbreiding van bestaande domotica</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Vraag advies aan</a>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-media">
+          <img src="Camera.png" alt="Camerabewaking installatie" class="service-photo">
+        </div>
+        <div class="service-content">
+          <span class="service-num">03 — Camera's &amp; beveiliging</span>
+          <h3>Zicht op uw woning, waar u ook bent</h3>
+          <p>Buiten- en binnencamera's met betrouwbare opslag en eenvoudige toegang via uw smartphone.</p>
+          <ul class="service-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Camerabewaking binnen &amp; buiten</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Opname- en opslagoplossingen</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Toegang op afstand via app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Combineerbaar met domotica</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Vraag advies aan</a>
+        </div>
+      </div>
+
+      <div class="service-row rev reveal">
+        <div class="service-media">
+          <img src="Netwerk.jpg" alt="Netwerk installatie" class="service-photo">
+        </div>
+        <div class="service-content">
+          <span class="service-num">04 — Netwerken</span>
+          <h3>Bedraad en wifi-netwerk dat overal bereik geeft</h3>
+          <p>Een stabiel netwerk in elke kamer, met een back-upoplossing zodat u nooit zonder verbinding valt.</p>
+          <ul class="service-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Bekabeld netwerk met UTP-punten</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Wifi-dekking in elke ruimte</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Netwerkkasten &amp; patchpanelen</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Back-upsystemen &amp; UPS</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Vraag advies aan</a>
+        </div>
+      </div>
+
+      <div class="service-row reveal">
+        <div class="service-media">
+          <img src="Laadpaal.png" alt="Laadpaal installatie" class="service-photo">
+        </div>
+        <div class="service-content">
+          <span class="service-num">05 — Laadpaal</span>
+          <h3>Thuis laden voor uw elektrisch voertuig</h3>
+          <p>Een laadpaal die past bij uw aansluiting en rijgedrag, veilig aangesloten en waar mogelijk voorbereid op slim laden.</p>
+          <ul class="service-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Advies over vermogen en positie</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Aansluiting op eigen groep</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Slim laden en load balancing mogelijk</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Combineerbaar met domotica</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline">Vraag advies aan</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="pad">
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Elektrisch project in Haaltert of omgeving?</h2>
+          <p>Nieuwbouw, verbouwing of een specifiek onderdeel — stuur een bericht en we denken mee.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="#contact" class="btn btn-amber">Offerte aanvragen</a>
+          <a href="https://wa.me/32473755183" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp ons</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="pad" id="faq" style="background:var(--bg-soft);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">Veelgestelde vragen</span>
+        <h2>Meest gestelde vragen</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>Werken jullie zowel bij nieuwbouw als verbouwing?<span class="plus"></span></summary>
+          <p>Ja, Voltra voert beide uit — van de volledige elektrische installatie in een nieuwbouwwoning tot de renovatie of uitbreiding van een bestaande installatie.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Kan domotica ook toegevoegd worden aan een bestaande woning?<span class="plus"></span></summary>
+          <p>Ja. Domotica kan in veel gevallen worden geïntegreerd zonder de volledige bekabeling open te breken. Tijdens een plaatsbezoek bekijken we wat mogelijk is.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Installeren jullie ook camera's los van een domotica-systeem?<span class="plus"></span></summary>
+          <p>Zeker. Camerabewaking kan als losstaand systeem geplaatst worden, of gecombineerd worden met domotica en netwerk voor centrale bediening.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Wat als mijn wifi niet overal in huis komt?<span class="plus"></span></summary>
+          <p>We brengen de dekking in kaart en lossen dit op met bekabelde netwerkpunten en/of extra accesspoints, inclusief een back-upoplossing indien gewenst.</p>
+        </details>
+        <details class="faq-item">
+          <summary>In welke regio is Voltra actief?<span class="plus"></span></summary>
+          <p>Voltra werkt vanuit Haaltert, in een straal van ongeveer 50 km. Twijfelt u of uw gemeente hierbinnen valt? Stuur gerust een bericht via WhatsApp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Kan een laadpaal gecombineerd worden met domotica?<span class="plus"></span></summary>
+          <p>Ja. Een laadpaal kan mee geïntegreerd worden in uw domotica-systeem, zodat u het laadmoment kan afstemmen op andere verbruikers in de woning.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is een spoedinterventie mogelijk?<span class="plus"></span></summary>
+          <p>Spoedinterventies kunnen in bepaalde gevallen ingepland worden — neem hiervoor rechtstreeks contact op via WhatsApp of e-mail.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="pad contact-section" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">Contact</span>
+        <h2>Vertel ons over uw project</h2>
+        <p class="section-desc">Liefst een kort berichtje via WhatsApp, of vul het formulier hieronder in.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div>
+          <div class="contact-card">
+            <h4>WhatsApp — voorkeurskanaal</h4>
+            <p>Stuur een foto of korte omschrijving van uw project, we antwoorden snel.</p>
+            <a href="https://wa.me/32473755183" class="btn btn-navy" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.92C21.96 6.45 17.5 2 12.04 2zm5.8 14.11c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.7-4.1-4.85-4.29-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.56-.35.75-.35h.54c.17 0 .4-.02.63.48.24.5.8 1.9.87 2.03.07.14.12.3.02.49-.1.19-.15.3-.29.46-.15.16-.31.36-.44.48-.15.14-.3.29-.13.58.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.38 1.47.29.14.46.12.63-.07.17-.19.72-.85.92-1.14.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg>
+              +32 473 75 51 83
+            </a>
+          </div>
+          <div class="contact-card">
+            <h4>E-mail</h4>
+            <p>Liever mailen? Dat kan ook rechtstreeks.</p>
+            <a href="mailto:Voltra@gmail.com" class="btn btn-outline">Voltra@gmail.com</a>
+          </div>
+          <div class="contact-card">
+            <h4>Werkgebied</h4>
+            <p>Haaltert en een straal van 50 km — Oost-Vlaanderen en omliggende provincies.</p>
+          </div>
+        </div>
+
+        <form id="offerteForm">
+          <div class="form-row">
+            <div class="field"><label for="naam">Naam</label><input type="text" id="naam" name="naam" required></div>
+            <div class="field"><label for="telefoon">Telefoon</label><input type="tel" id="telefoon" name="telefoon"></div>
+          </div>
+          <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" required></div>
+          <div class="form-row">
+            <div class="field">
+              <label for="type">Type project</label>
+              <select id="type" name="type">
+                <option>Nieuwbouw</option>
+                <option>Verbouwing</option>
+                <option>Uitbreiding / herstelling</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="onderdeel">Interesse</label>
+              <select id="onderdeel" name="onderdeel">
+                <option>Elektriciteit</option>
+                <option>Domotica</option>
+                <option>Camera's / beveiliging</option>
+                <option>Netwerk (bedraad / wifi)</option>
+                <option>Laadpaal</option>
+                <option>Combinatie</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" placeholder="Korte omschrijving van uw project..."></textarea></div>
+          <div class="form-foot">
+            <span class="form-note">Verstuurt naar Voltra@gmail.com</span>
+            <button type="submit" class="btn btn-amber">Verstuur aanvraag</button>
+          </div>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="logo.png" alt="Voltra" class="footer-logo-img">
+        </div>
+        <p style="max-width:280px; font-size:0.9rem;">Elektricien voor nieuwbouw en verbouwing — elektriciteit, domotica, camera's en netwerken onder één dak.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Diensten</h5>
+        <a href="#diensten">Elektriciteit</a>
+        <a href="#diensten">Domotica</a>
+        <a href="#diensten">Camera's &amp; beveiliging</a>
+        <a href="#diensten">Netwerken</a>
+        <a href="#diensten">Laadpaal</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:Voltra@gmail.com">Voltra@gmail.com</a>
+        <a href="https://wa.me/32473755183" target="_blank" rel="noopener">WhatsApp</a>
+        <li>Haaltert &amp; 50km omstreken</li>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Voltra</span>
+      <span>Elektriciteit &amp; domotica voor woningen</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open'); hamburger.classList.remove('active');
+  }));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('offerteForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = new FormData(form);
+    const body = [
+      'Naam: ' + data.get('naam'),
+      'Telefoon: ' + (data.get('telefoon') || '-'),
+      'E-mail: ' + data.get('email'),
+      'Type project: ' + data.get('type'),
+      'Interesse: ' + data.get('onderdeel'),
+      '', data.get('bericht') || ''
+    ].join('\n');
+    const subject = 'Offerteaanvraag Voltra — ' + data.get('naam');
+    window.location.href = 'mailto:Voltra@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.textContent = 'Uw e-mailprogramma wordt geopend om het bericht te verzenden.';
+    status.classList.add('show');
+  });
+</script>
+</body>
+</html>
